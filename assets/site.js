@@ -1,4 +1,4 @@
-/* Language switch: Hebrew (RTL, default) and English (LTR). */
+/* Language switch: English (LTR, default) and Hebrew (RTL). */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -8,7 +8,7 @@
   };
 
   function apply(lang, announce) {
-    if (lang !== "en") lang = "he";
+    if (lang !== "he") lang = "en";
     root.lang = lang;
     root.dir = lang === "he" ? "rtl" : "ltr";
     if (meta[lang].title) document.title = meta[lang].title;
@@ -23,11 +23,11 @@
     });
     try { localStorage.setItem("vh-lang", lang); } catch (e) {}
     var url = new URL(window.location.href);
-    if (lang === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+    if (lang === "he") url.searchParams.set("lang", "he"); else url.searchParams.delete("lang");
     history.replaceState(null, "", url);
     document.querySelectorAll("a[data-keep-lang]").forEach(function (a) {
       var u = new URL(a.getAttribute("href"), window.location.href);
-      if (lang === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+      if (lang === "he") u.searchParams.set("lang", "he"); else u.searchParams.delete("lang");
       a.setAttribute("href", u.pathname.split("/").pop() + u.search + u.hash);
     });
     if (announce) document.dispatchEvent(new Event("langchange"));
@@ -35,7 +35,7 @@
 
   var q = new URLSearchParams(window.location.search).get("lang");
   var stored = null; try { stored = localStorage.getItem("vh-lang"); } catch (e) {}
-  apply(q || stored || "he", false);
+  apply(q || stored || "en", false);
 
   document.querySelectorAll(".lang-btn").forEach(function (b) {
     b.addEventListener("click", function () { apply(root.lang === "he" ? "en" : "he", true); });
