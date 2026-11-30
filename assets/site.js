@@ -21,7 +21,7 @@
       b.setAttribute("aria-label", lang === "he" ? "Switch to English" : "מעבר לעברית");
       b.setAttribute("lang", lang === "he" ? "en" : "he");
     });
-    try { localStorage.setItem("vh-lang", lang); } catch (e) {}
+    try { localStorage.setItem("vh-lang-v2", lang); } catch (e) {}
     var url = new URL(window.location.href);
     if (lang === "he") url.searchParams.set("lang", "he"); else url.searchParams.delete("lang");
     history.replaceState(null, "", url);
@@ -34,7 +34,7 @@
   }
 
   var q = new URLSearchParams(window.location.search).get("lang");
-  var stored = null; try { stored = localStorage.getItem("vh-lang"); } catch (e) {}
+  var stored = null; try { stored = localStorage.getItem("vh-lang-v2"); } catch (e) {}
   apply(q || stored || "en", false);
 
   document.querySelectorAll(".lang-btn").forEach(function (b) {
