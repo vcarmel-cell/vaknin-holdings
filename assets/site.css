@@ -47,7 +47,7 @@ p { line-height: 1.85; margin: 0 0 1em; }
 
 /* Hero */
 .hero { position: relative; height: 760px; min-height: 640px; max-height: calc(100svh - 86px); color: #fff; overflow: hidden; background: #435943; }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 55%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(16,36,24,.84), rgba(16,36,24,.3) 55%, rgba(16,36,24,.02)), linear-gradient(0deg, rgba(15,30,21,.4), transparent 30%); }
 .hero-inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 40px 6% 70px 53%; }
 .eyebrow { font-size: 12px; letter-spacing: 0.14em; display: block; margin-bottom: 24px; color: var(--gold); }
@@ -161,7 +161,7 @@ details p { color: var(--muted); font-size: 16px; margin: 14px 0 0; }
   .nav-cta { font-size: 13px; padding: 9px 12px; }
   html { scroll-padding-top: 76px; }
   .hero { height: auto; min-height: calc(100svh - 72px); max-height: none; }
-  .hero-photo { object-position: 22% 50%; }
+  .hero-photo { object-position: 30% 50%; }
   .hero::after { background: linear-gradient(180deg, rgba(19,42,34,.88), rgba(19,42,34,.62) 52%, rgba(19,42,34,.15)); }
   .hero-inner { justify-content: flex-start; padding: 48px 7% 90px; }
   .hero h1 { font-size: 40px; }
